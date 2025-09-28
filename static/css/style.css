@@ -1,0 +1,155 @@
+body, html {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.main-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh; /* Take full viewport height */
+}
+
+#map-container {
+    flex: 1; /* This will make the map container take all available space */
+    background-color: #f9f9f9;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    font-size: 2rem;         /* Set the font size */
+    color: #333;               /* Set the text color */
+    text-align: left;        /* Align text to the left */
+    background-color: #f0f0f0; /* Light background color for contrast */
+    padding: 12px;             /* Add some padding around the text */
+    border-radius: 8px;        /* Rounded corners */
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+    text-transform: uppercase; /* Make the text uppercase */
+    letter-spacing: 1px;       /* Add space between letters */
+    margin: 0;                 /* Remove extra space below the heading */
+}
+
+.zoom-buttons {
+    position: absolute;
+    bottom: 40px;  /* Positioning from bottom */
+    right: 40px;   /* Positioning from right */
+    display: flex;
+    flex-direction: column;
+}
+
+.zoom-buttons button {
+    background-color: #007BFF;
+    color: white;
+    border: none;
+    padding: 10px;
+    margin: 5px 0;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.zoom-buttons button:hover {
+    background-color: #0056b3;
+}
+
+/* Calendar container */
+.calendar-container {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    z-index: 10;
+}
+
+.calendar-container input {
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
+
+/* Styling for Fetch Events button */
+.fetch-events {
+    position: absolute;
+    top: 100px;  /* Adjusted to be above zoom buttons */
+    left: 40px;    /* Align with zoom buttons */
+}
+
+.fetch-events button {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 10px;
+    margin: 5px 0;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.fetch-events button:hover {
+    background-color: #218838;
+}
+
+.fetch-events button:active {
+    background-color: #1e7e34;
+}
+
+/* Styling for Event Select dropdown */
+.event-select {
+    position: absolute;
+    top: 160px;  /* Position it below the Fetch Events button */
+    left: 40px;  /* Align with Fetch Events button */
+}
+
+.event-select select {
+    background-color: #ffffff;
+    color: #333;
+    border: 2px solid #28a745;
+    padding: 10px;
+    margin: 5px 0;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    width: 200px;  /* Adjust width as per the content */
+}
+
+.event-select select:hover {
+    border-color: #218838;  /* Change border color on hover */
+}
+
+.event-select select:focus {
+    outline: none;
+    border-color: #1e7e34;  /* Change border color on focus */
+}
+
+/* Style for the event information box */
+.info-box {
+    font-size: large;
+    position: absolute;
+    bottom: 40px; /* 80px from the bottom */
+    left: 40px;   /* 40px from the left */
+    width: 300px;
+    padding: 15px;
+    background-color: rgba(255, 255, 255, 0.6); /* White with 60% opacity */
+    border-radius: 8px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    font-size: 14px;
+    z-index: 1000; /* Ensure it stays on top */
+    color: #000; /* Text color */
+}
+
+.info-box a {
+    color: #007bff; /* Link color */
+    text-decoration: none;
+}
+
+.info-box a:hover {
+    text-decoration: underline;
+}
+
+.info-box img {
+    vertical-align: middle;
+    margin-left: 5px;
+}

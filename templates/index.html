@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+
+    <!-- Load Plotly -->
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+
+    <!-- Load Flatpickr CSS and JS for Calendar -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+    <!-- Load external CSS -->
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+<body>
+    <h1>Geospatial Predictive Dashboard</h1>
+
+    <div class="main-container">
+
+        <!-- Calendar Component -->
+        <div class="calendar-container">
+            <input type="text" id="date-picker" placeholder="Select Date" />
+        </div>
+
+        <!-- Map container will stretch dynamically -->
+        <div id="map-container"></div>
+
+        <!-- Zoom buttons -->
+        <div class="zoom-buttons">
+            <button onclick="zoomIn()">Zoom In</button>
+            <button onclick="zoomOut()">Zoom Out</button>
+        </div>
+
+        <!-- New Fetch Events Button (Styled like Zoom Buttons) -->
+        <div class="fetch-events">
+            <button id="fetch-events" onclick="fetchEvents()">Fetch Events</button>
+        </div>
+
+        <!-- Dropdown to select an event -->
+        <div class="event-select">
+            <select id="event-select" onchange="showEventOnMap()">
+                <option value="">-- Select an Event --</option>
+                {% for i in range(event_data['event']|length) %}
+                    <option value="{{ event_data['lat'][i] }}|{{ event_data['lon'][i] }}">
+                        {{ event_data['event'][i] }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- Event Data Display Area -->
+        <div id="event-list"></div>
+
+        <div id="event-info-box" class="info-box">
+            <!-- Event details will be populated here -->
+        </div>
+
+        <!-- Hidden divs to pass data to JavaScript -->
+        <div id="geojson-data" style="display:none;">{{ geojson_data|safe }}</div>
+        <div id="event-data" style="display:none;">{{ event_data|safe }}</div>
+    </div>
+
+    <!-- Load external JavaScript -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
